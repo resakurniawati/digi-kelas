@@ -1,0 +1,15 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    - cron: '0 9 * * 1,4' # 09:00 UTC every Monday & Thursday
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger keep-alive endpoint
+        run: |
+          curl --fail -sS -X GET "${{ secrets.APP_URL }}/api/keep-alive" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
